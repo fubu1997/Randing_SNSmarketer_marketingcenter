@@ -613,5 +613,30 @@
   </main>
   <script src="./main.js">
   </script>
+  <!-- Naver Ads: page views and outbound consultation clicks -->
+  <script src="https://wcs.naver.net/wcslog.js"></script>
+  <script>
+   (() => {
+     if (location.hostname !== 'marketingcenter.kr' || !window.wcs) return;
+     window.wcs_add = window.wcs_add || {};
+     window.wcs_add.wa = 's_41a5a8361692';
+     window._nasa = window._nasa || {};
+     window.wcs.inflow();
+     window.wcs_do();
+
+     const channels = new Map([
+       ['https://pf.kakao.com/_vjnAX/chat', 'custom001'],
+       ['https://t.me/SNSmarketer', 'custom002']
+     ]);
+     document.addEventListener('click', event => {
+       if (event.defaultPrevented || !event.isTrusted) return;
+       const link = event.target.closest('a[href]');
+       const type = link && channels.get(link.href);
+       if (type && typeof window.wcs.trans === 'function') {
+         window.wcs.trans({ type });
+       }
+     });
+   })();
+  </script>
  </body>
 </html>
