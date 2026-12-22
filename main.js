@@ -2,6 +2,19 @@ document.addEventListener('DOMContentLoaded', () => {
   const year = document.getElementById('y');
   if (year) year.textContent = new Date().getFullYear();
   const motion = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
+  // Keep the original consultation links and their conversion events.
+  const compact = matchMedia('(max-width: 1260px)');
+  const dock = document.querySelector('.float-contact');
+  const telegram = dock.querySelector('.fc-tg');
+  const kakao = document.querySelector('.kakao-top-btn');
+  function positionContact() {
+    if (compact.matches) kakao.before(telegram);
+    else dock.prepend(telegram);
+    dock.hidden = compact.matches;
+  }
+  positionContact();
+  compact.addEventListener('change',positionContact);
+  const guide = document.getElementById('platform-guide');
   document.querySelectorAll('a[href^="#"]').forEach(link => link.addEventListener('click', event => {
     const href = link.getAttribute('href');
     if (href === '#top') {
@@ -13,6 +26,17 @@ document.addEventListener('DOMContentLoaded', () => {
     const target = document.getElementById(href.slice(1));
     if (!target) return;
     event.preventDefault();
+    if (href === '#services' && guide) {
+      guide.hidden = !link.dataset.guide;
+      if (!guide.hidden) {
+        guide.querySelector('h3').textContent = link.querySelector('span:not(.asset-fallback)').textContent.trim() + ' 상담 준비';
+        guide.querySelector('p').textContent = link.dataset.guide;
+        guide.focus({preventScroll:true});
+      }
+    }
+    if (link.closest('#platform-guide')) {
+      document.querySelector('#platform-list a').focus({preventScroll:true});
+    }
     target.scrollIntoView({behavior:motion(),block:'start'});
     if (location.hash !== href) history.replaceState(null,'',href);
   }));

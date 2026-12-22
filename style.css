@@ -110,6 +110,16 @@ footer { background:var(--bg); border-top:1px solid var(--line); margin-top:25px
 .fc-btn { display:grid; place-items:center; width:54px; height:54px; background:#fff; color:var(--ink); border:1px solid var(--line); border-radius:50%; box-shadow:0 4px 16px #00000017; }
 .fc-btn img { width:35px; height:35px; object-fit:contain; }
 .fc-btn:hover { border-color:#cdb600; }
+.steps { list-style:none; margin:0; padding:0; }
+.steps .audience-icon { font-weight:800; font-size:18px; }
+#platform-guide h3 { font-size:16px; margin:0; }
+#platform-guide p { margin:4px 0; }
+#platform-guide a { display:inline-block; text-decoration:underline; text-underline-offset:3px; font-weight:700; padding-block:6px; }
+@media(max-width:1260px) {
+  .topbar-inner .fc-tg { margin-left:auto; flex:none; width:44px; height:44px; box-shadow:none; }
+  .topbar-inner .fc-tg img { width:30px; height:30px; }
+  .top-nav { margin-left:auto; }
+}
 .contact-fallback { font-size:13px; font-weight:800; }
 @media(max-width:900px) {
   .topbar-inner { min-height:74px; }
@@ -172,4 +182,13 @@ footer { background:var(--bg); border-top:1px solid var(--line); margin-top:25px
   .fc-btn img { width:30px; height:30px; }
 }
 @media(max-width:360px) { .logo img { width:115px; } .pl-item span { font-size:11px; } }
+@media(max-width:700px) {
+  .steps .audience-card { flex-direction:row; text-align:left; padding:12px; gap:12px; }
+}
+@media(max-width:360px) {
+  .topbar-inner { gap:6px; }
+  .topbar-inner .brand { min-width:0; flex-shrink:1; }
+  .topbar-inner .logo { flex-shrink:1; min-width:0; }
+  .topbar-inner .logo img { max-width:100%; }
+}
 @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*::before,*::after { transition:none!important; animation:none!important; } }
