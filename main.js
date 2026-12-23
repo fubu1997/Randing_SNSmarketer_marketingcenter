@@ -2,18 +2,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const year = document.getElementById('y');
   if (year) year.textContent = new Date().getFullYear();
   const motion = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
-  // Keep the original consultation links and their conversion events.
-  const compact = matchMedia('(max-width: 1260px)');
-  const dock = document.querySelector('.float-contact');
-  const telegram = dock.querySelector('.fc-tg');
-  const kakao = document.querySelector('.kakao-top-btn');
-  function positionContact() {
-    if (compact.matches) kakao.before(telegram);
-    else dock.prepend(telegram);
-    dock.hidden = compact.matches;
-  }
-  positionContact();
-  compact.addEventListener('change',positionContact);
   const guide = document.getElementById('platform-guide');
   document.querySelectorAll('a[href^="#"]').forEach(link => link.addEventListener('click', event => {
     const href = link.getAttribute('href');
@@ -63,7 +51,7 @@ document.addEventListener('DOMContentLoaded', () => {
       cls='asset-fallback';
       const names={'인스타그램':'IG','유튜브':'YT','틱톡':'TT','텔레그램':'TG','페이스북':'FB','트위터(X)':'X','스레드':'TH','트위치':'TW','디스코드':'DC','스포티파이':'SP','사운드클라우드':'SC','웹사이트':'WEB'};
       label=names[platform.querySelector('span')?.textContent.trim()]||'SNS';
-    } else if (img.closest('.logo,.footer-logo')) { cls='brand-fallback'; label='SNS마케터'; }
+    } else if (img.closest('.logo')) { img.hidden=true; return; }
     else if (img.classList.contains('hero-illust')) { cls='visual-fallback'; label='SNS마케터'; }
     else if (img.closest('.service-icon')) { cls='feature-fallback'; label='SNS'; }
     else if (img.closest('.fc-btn')) { cls='contact-fallback'; label=img.closest('.fc-tg')?'TG':'카톡'; }
