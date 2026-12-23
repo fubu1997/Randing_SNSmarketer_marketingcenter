@@ -40,17 +40,6 @@ document.addEventListener('DOMContentLoaded', () => {
     target.scrollIntoView({behavior:motion(),block:'start'});
     if (location.hash !== href) history.replaceState(null,'',href);
   }));
-  const platforms = document.querySelector('#platforms');
-  const toggle = platforms?.querySelector('.platform-toggle');
-  if (toggle) {
-    platforms.classList.add('is-enhanced');
-    toggle.hidden = false;
-    toggle.addEventListener('click', () => {
-      const expanded = platforms.classList.toggle('is-expanded');
-      toggle.setAttribute('aria-expanded',String(expanded));
-      toggle.textContent = expanded ? '플랫폼 접기 −' : '전체 플랫폼 보기 +';
-    });
-  }
   const items = [...document.querySelectorAll('.qa')];
   function setFAQ(item, open) {
     item.classList.toggle('open',open);
